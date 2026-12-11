@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan Result | Scam Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ Scam<span>Shield</span></div>
+        <a href="/" class="nav-button">Back to Home</a>
+    </nav>
+
+    <section class="result-section">
+
+        <div class="result-card">
+
+            {% if error %}
+
+                <div class="result-icon">⚠️</div>
+
+                <h1>Unable to Analyze</h1>
+
+                <p>{{ error }}</p>
+
+            {% elif result %}
+
+                <div class="result-icon">🛡️</div>
+
+                <p class="result-type">
+                    {{ result.type }} Analysis
+                </p>
+
+                <h1>Scan Result</h1>
+
+                <div class="risk-badge
+                    {% if result.risk_level == 'Safe' %}
+                        safe
+                    {% elif result.risk_level == 'Suspicious' %}
+                        suspicious
+                    {% else %}
+                        high-risk
+                    {% endif %}">
+
+                    {{ result.risk_level }}
+
+                </div>
+
+                <div class="score-box">
+                    <h3>Risk Indicator</h3>
+
+                    <p>{{ result.risk_score }}%</p>
+                </div>
+
+                {% if result.prediction is defined %}
+                    <p>
+                        ML Prediction:
+                        <strong>{{ result.prediction }}</strong>
+                    </p>
+                {% endif %}
+
+                <div class="reason-box">
+
+                    <h3>Analysis Details</h3>
+
+                    <ul>
+                        {% for reason in result.reasons %}
+                            <li>{{ reason }}</li>
+                        {% else %}
+                            <li>No additional patterns reported.</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+                <p class="disclaimer">
+                    This result is an automated assessment,
+                    not a guarantee of safety. Always verify
+                    suspicious messages and links independently.
+                </p>
+
+            {% endif %}
+
+            <a href="/" class="primary-button">
+                Scan Another →
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

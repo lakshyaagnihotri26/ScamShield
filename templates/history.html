@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan History | Scam Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ Scam<span>Shield</span></div>
+        <a href="/" class="nav-button">Home</a>
+    </nav>
+
+    <section class="history-section">
+
+        <h1>Scan History</h1>
+
+        <p>Previously analyzed messages and URLs</p>
+
+        {% if records %}
+
+        <div class="history-table-wrapper">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Scanned Input</th>
+                        <th>Risk Level</th>
+                        <th>Risk Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.input_type }}</td>
+
+                        <td class="history-input">
+                            {{ record.scanned_input }}
+                        </td>
+
+                        <td>{{ record.risk_level }}</td>
+
+                        <td>{{ record.risk_score }}%</td>
+
+                        <td>{{ record.scan_date }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="history-empty">
+            <h3>No Scan History Yet</h3>
+            <p>Your scanned messages and URLs will appear here.</p>
+        </div>
+
+        {% endif %}
+
+        <a href="/" class="primary-button">
+            Back to Scanner
+        </a>
+
+    </section>
+
+</body>
+</html>

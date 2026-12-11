@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Dashboard | Scam Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🛡️ Scam<span>Shield</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/history">History</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+
+        <a href="/" class="nav-button">Scan Now</a>
+
+    </nav>
+
+
+    <section class="dashboard-section">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="dashboard-heading">
+
+            <span>SECURITY OVERVIEW</span>
+
+            <h1>Security Dashboard</h1>
+
+            <p>
+                Monitor your message and URL scan activity.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS CARDS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <h3>Total Scans</h3>
+                <p>{{ stats.total }}</p>
+            </div>
+
+            <div class="stat-card safe-stat">
+                <div class="stat-icon">✅</div>
+                <h3>Safe Scans</h3>
+                <p>{{ stats.safe }}</p>
+            </div>
+
+            <div class="stat-card suspicious-stat">
+                <div class="stat-icon">⚠️</div>
+                <h3>Suspicious Scans</h3>
+                <p>{{ stats.suspicious }}</p>
+            </div>
+
+            <div class="stat-card danger-stat">
+                <div class="stat-icon">🚨</div>
+                <h3>High Risk Scans</h3>
+                <p>{{ stats.high_risk }}</p>
+            </div>
+
+        </div>
+
+
+        <!-- ANALYTICS CHARTS -->
+        {% set total = stats.total|default(0)|int %}
+
+        <div class="analytics-grid">
+
+            <!-- SCAN TYPE ANALYTICS -->
+            <div class="analytics-card">
+
+                <h2>Scan Type Analytics</h2>
+
+                <p class="chart-subtitle">
+                    Distribution of message and URL scans.
+                </p>
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Message Scans</span>
+                        <strong>{{ stats.messages }}</strong>
+                    </div>
+
+                    <progress
+                        class="chart-progress message-progress"
+                        max="{{ total if total > 0 else 1 }}"
+                        value="{{ stats.messages if total > 0 else 0 }}">
+                    </progress>
+
+                </div>
+
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>URL Scans</span>
+                        <strong>{{ stats.urls }}</strong>
+                    </div>
+
+                    <progress
+                        class="chart-progress url-progress"
+                        max="{{ total if total > 0 else 1 }}"
+                        value="{{ stats.urls if total > 0 else 0 }}">
+                    </progress>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK ANALYSIS -->
+            <div class="analytics-card">
+
+                <h2>Risk Analysis</h2>
+
+                <p class="chart-subtitle">
+                    Overview of detected security risks.
+                </p>
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Safe</span>
+                        <strong>{{ stats.safe }}</strong>
+                    </div>
+
+                    <progress
+                        class="chart-progress safe-progress"
+                        max="{{ total if total > 0 else 1 }}"
+                        value="{{ stats.safe if total > 0 else 0 }}">
+                    </progress>
+
+                </div>
+
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Suspicious</span>
+                        <strong>{{ stats.suspicious }}</strong>
+                    </div>
+
+                    <progress
+                        class="chart-progress suspicious-progress"
+                        max="{{ total if total > 0 else 1 }}"
+                        value="{{ stats.suspicious if total > 0 else 0 }}">
+                    </progress>
+
+                </div>
+
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>High Risk</span>
+                        <strong>{{ stats.high_risk }}</strong>
+                    </div>
+
+                    <progress
+                        class="chart-progress high-progress"
+                        max="{{ total if total > 0 else 1 }}"
+                        value="{{ stats.high_risk if total > 0 else 0 }}">
+                    </progress>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD INFORMATION -->
+        <div class="dashboard-grid">
+
+            <!-- SCAN DISTRIBUTION -->
+            <div class="dashboard-card">
+
+                <h2>Scan Distribution</h2>
+
+                <div class="distribution-item">
+                    <span>Message Scans</span>
+                    <strong>{{ stats.messages }}</strong>
+                </div>
+
+                <div class="distribution-item">
+                    <span>URL Scans</span>
+                    <strong>{{ stats.urls }}</strong>
+                </div>
+
+                <div class="distribution-item">
+                    <span>Total Scans</span>
+                    <strong>{{ stats.total }}</strong>
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY STATUS -->
+            <div class="dashboard-card">
+
+                <h2>Security Status</h2>
+
+                {% if stats.high_risk > 0 %}
+
+                    <div class="security-status danger-status">
+                        High Risk Activity Detected
+                    </div>
+
+                {% elif stats.suspicious > 0 %}
+
+                    <div class="security-status warning-status">
+                        Suspicious Activity Found
+                    </div>
+
+                {% else %}
+
+                    <div class="security-status safe-status">
+                        No High Risk Scans Recorded
+                    </div>
+
+                {% endif %}
+
+                <p class="dashboard-note">
+                    This status summarizes stored scan results.
+                    It does not guarantee overall security.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT SCAN ACTIVITY -->
+        <div class="dashboard-card recent-section">
+
+            <h2>Recent Scan Activity</h2>
+
+            {% if records %}
+
+                <div class="recent-list">
+
+                    {% for record in records %}
+
+                        <div class="recent-item">
+
+                            <div>
+
+                                <strong>
+                                    {{ record.input_type|title }} Scan
+                                </strong>
+
+                                <p>
+                                    {{ record.scanned_input[:65] }}
+                                </p>
+
+                                <small>
+                                    {{ record.scan_date }}
+                                </small>
+
+                            </div>
+
+                            <span class="recent-risk">
+                                {{ record.risk_level }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="dashboard-note">
+                    No scans available yet.
+                </p>
+
+            {% endif %}
+
+            <a href="/history" class="dashboard-link">
+                View All History →
+            </a>
+
+        </div>
+
+
+        <!-- SECURITY AWARENESS TIPS -->
+        <div class="dashboard-card awareness-section">
+
+            <h2>🛡️ Security Awareness Tips</h2>
+
+            <div class="awareness-grid">
+
+                <div class="awareness-item">
+
+                    <span>🔗</span>
+
+                    <h3>Check Links</h3>
+
+                    <p>
+                        Always verify website addresses before
+                        clicking unknown links.
+                    </p>
+
+                </div>
+
+
+                <div class="awareness-item">
+
+                    <span>🔐</span>
+
+                    <h3>Protect Passwords</h3>
+
+                    <p>
+                        Never share passwords, OTPs or banking
+                        details with unknown people.
+                    </p>
+
+                </div>
+
+
+                <div class="awareness-item">
+
+                    <span>⚠️</span>
+
+                    <h3>Avoid Urgency</h3>
+
+                    <p>
+                        Be careful with messages that create
+                        pressure or promise unexpected rewards.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>🛡️ Scam Shield</h3>
+
+        <p>Your Digital Safety Partner.</p>
+
+        <p class="copyright">
+            © 2026 Scam Shield | Minor Project
+        </p>
+
+    </footer>
+
+</body>
+</html>
