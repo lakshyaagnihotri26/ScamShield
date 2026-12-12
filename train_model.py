@@ -3,82 +3,123 @@ import pandas as pd
 import joblib
 
 from pathlib import Path
+
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+
 from sklearn.metrics import (
     accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
     classification_report,
     confusion_matrix
 )
-from sklearn.model_selection import StratifiedKFold, cross_validate
 
-# Project directory
+
+# =====================================
+# PROJECT PATHS
+# =====================================
+
 BASE_DIR = Path(__file__).resolve().parent
 
-# Dataset path
-DATA_PATH = BASE_DIR / "data" / "messages.csv"
-
-# Model save path
-MODEL_DIR = BASE_DIR / "models"
-MODEL_DIR.mkdir(exist_ok=True)
-
-MODEL_PATH = MODEL_DIR / "message_model.pkl"
+DATA_PATH = BASE_DIR / "data" / "scamshield_iiitd_indian_sms.csv"
+MODEL_PATH = BASE_DIR / "models" / "message_model.pkl"
 
 
-# 1. Load dataset
-print("Loading dataset...")
+# =====================================
+# LOAD DATASET
+# =====================================
+
+print("=" * 50)
+print("       SCAM SHIELD - MODEL TRAINING")
+print("=" * 50)
+
+print("\nLoading Indian SMS dataset...")
+
+if not DATA_PATH.exists():
+    raise FileNotFoundError(
+        f"Dataset not found: {DATA_PATH}"
+    )
 
 data = pd.read_csv(DATA_PATH)
 
-# 2. Validate dataset
+# Check required columns
+required_columns = {"message", "label"}
+
+if not required_columns.issubset(data.columns):
+    raise ValueError(
+        "Dataset must contain message and label columns."
+    )
+
+
+# =====================================
+# DATA CLEANING
+# =====================================
+
 data = data.dropna(subset=["message", "label"])
 
 data["message"] = data["message"].astype(str).str.strip()
-data["label"] = data["label"].astype(str).str.strip().str.lower()
+data["label"] = data["label"].astype(str).str.lower().str.strip()
 
+data = data[data["label"].isin(["safe", "spam"])]
 data = data[data["message"] != ""]
-
-if not set(data["label"].unique()).issubset({"normal", "scam"}):
-    raise ValueError("Labels must be normal or scam.")
+data = data.drop_duplicates(subset=["message"])
 
 if data["label"].nunique() != 2:
-    raise ValueError("Dataset must contain both normal and scam messages.")
+    raise ValueError(
+        "Dataset must contain both safe and spam classes."
+    )
 
-if data["label"].value_counts().min() < 2:
-    raise ValueError("At least two examples per class are required.")
-
-print("Total messages:", len(data))
-print("\nLabel distribution:")
-print(data["label"].value_counts())
-
-
-# 3. Separate input and output
 X = data["message"]
 y = data["label"]
 
 
-# 4. Split dataset
+# =====================================
+# DATASET INFORMATION
+# =====================================
+
+print("\nDATASET INFORMATION")
+print("-" * 50)
+
+print("Total Messages:", len(data))
+print("\nClass Distribution:")
+print(y.value_counts())
+
+print("\nTraining and Testing Split:")
+print("Training: 80%")
+print("Testing : 20%")
+
+
+# =====================================
+# TRAIN TEST SPLIT
+# =====================================
+
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
-    test_size=0.25,
+    test_size=0.20,
     random_state=42,
     stratify=y
 )
 
-print("\nTraining records:", len(X_train))
-print("Testing records:", len(X_test))
+print("\nTraining Records:", len(X_train))
+print("Testing Records :", len(X_test))
 
 
-# 5. Create ML pipeline
+# =====================================
+# BUILD MACHINE LEARNING MODEL
+# =====================================
+
 model = Pipeline([
     (
         "tfidf",
         TfidfVectorizer(
             lowercase=True,
             ngram_range=(1, 2),
+            max_features=10000,
             sublinear_tf=True
         )
     ),
@@ -93,79 +134,121 @@ model = Pipeline([
 ])
 
 
-# 6. Train model
-print("\nTraining Logistic Regression model...")
+# =====================================
+# MODEL TRAINING
+# =====================================
 
-# 5-Fold Cross Validation
-
-print("\nPerforming 5-Fold Cross Validation...")
-
-cv = StratifiedKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42
-)
-
-cv_results = cross_validate(
-    model,
-    X,
-    y,
-    cv=cv,
-    scoring=[
-        "accuracy",
-        "precision_macro",
-        "recall_macro",
-        "f1_macro"
-    ]
-)
-
-print("\nCross Validation Results:")
-
-print(
-    "Average Accuracy:",
-    round(cv_results["test_accuracy"].mean() * 100, 2), "%"
-)
-
-print(
-    "Average Precision:",
-    round(cv_results["test_precision_macro"].mean(), 3)
-)
-
-print(
-    "Average Recall:",
-    round(cv_results["test_recall_macro"].mean(), 3)
-)
-
-print(
-    "Average F1 Score:",
-    round(cv_results["test_f1_macro"].mean(), 3)
-)
+print("\nTraining model...")
 
 model.fit(X_train, y_train)
 
+print("Model training completed!")
 
-# 7. Evaluate model
+
+# =====================================
+# MODEL PREDICTION
+# =====================================
+
 predictions = model.predict(X_test)
+
+
+# =====================================
+# MODEL EVALUATION
+# =====================================
 
 accuracy = accuracy_score(y_test, predictions)
 
-print("\nModel Accuracy:", round(accuracy * 100, 2), "%")
+precision = precision_score(
+    y_test,
+    predictions,
+    pos_label="spam",
+    zero_division=0
+)
 
-print("\nClassification Report:")
+recall = recall_score(
+    y_test,
+    predictions,
+    pos_label="spam",
+    zero_division=0
+)
+
+f1 = f1_score(
+    y_test,
+    predictions,
+    pos_label="spam",
+    zero_division=0
+)
+
+
+# =====================================
+# DISPLAY EVALUATION RESULTS
+# =====================================
+
+print("\n")
+print("=" * 50)
+print("          MODEL EVALUATION RESULTS")
+print("=" * 50)
+
+print(f"\nAccuracy  : {accuracy * 100:.2f}%")
+print(f"Precision : {precision * 100:.2f}%")
+print(f"Recall    : {recall * 100:.2f}%")
+print(f"F1-Score  : {f1 * 100:.2f}%")
+
+
+# =====================================
+# CLASSIFICATION REPORT
+# =====================================
+
+print("\nCLASSIFICATION REPORT")
+print("-" * 50)
+
 print(
     classification_report(
         y_test,
         predictions,
+        labels=["safe", "spam"],
+        target_names=["Safe", "Spam"],
         zero_division=0
     )
 )
 
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, predictions))
+
+# =====================================
+# CONFUSION MATRIX
+# =====================================
+
+cm = confusion_matrix(
+    y_test,
+    predictions,
+    labels=["safe", "spam"]
+)
+
+print("\nCONFUSION MATRIX")
+print("-" * 50)
+
+print("Rows = Actual | Columns = Predicted")
+print("\n             Predicted")
+print("             Safe    Spam")
+print(f"Actual Safe  {cm[0][0]:5d}   {cm[0][1]:5d}")
+print(f"Actual Spam  {cm[1][0]:5d}   {cm[1][1]:5d}")
 
 
-# 8. Save trained model
+# =====================================
+# SAVE TRAINED MODEL
+# =====================================
+
+MODEL_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
 joblib.dump(model, MODEL_PATH)
 
-print("\nModel successfully saved!")
-print("Location:", MODEL_PATH)
+print("\n")
+print("=" * 50)
+print("       MODEL SAVED SUCCESSFULLY!")
+print("=" * 50)
+
+print("Model Location:", MODEL_PATH)
+
+print("\nScam Shield training completed successfully!")

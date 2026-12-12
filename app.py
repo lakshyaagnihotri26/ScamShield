@@ -1,18 +1,10 @@
 
 from flask import Flask, render_template, request
 from detector import analyze_message, analyze_url
-from database import (
-    initialize_database,
-    save_scan,
-    get_history,
-    get_statistics
-)
 
 app = Flask(__name__)
 
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
-
-initialize_database()
 
 
 @app.route("/")
@@ -26,18 +18,20 @@ def scan():
     content = request.form.get("content", "").strip()
     input_type = request.form.get("input_type", "").strip()
 
+    # Empty input validation
     if not content:
         return render_template(
             "result.html",
-            error="Please enter a message or URL.",
-            result=None
+            result=None,
+            error="Please enter a message or URL."
         )
 
+    # Maximum input length validation
     if len(content) > 5000:
         return render_template(
             "result.html",
-            error="Input is too long. Maximum 5000 characters allowed.",
-            result=None
+            result=None,
+            error="Input is too long. Maximum 5000 characters allowed."
         )
 
     try:
@@ -51,7 +45,13 @@ def scan():
         else:
             raise ValueError("Invalid scanner type.")
 
-        save_scan(input_type, content, result)
+        if not isinstance(result, dict):
+            raise TypeError("Detector did not return a valid result.")
+
+        app.logger.info(
+            "Scan completed successfully. Type: %s",
+            input_type
+        )
 
         return render_template(
             "result.html",
@@ -61,51 +61,23 @@ def scan():
 
     except ValueError as error:
 
+        app.logger.warning("Scan validation error: %s", error)
+
         return render_template(
             "result.html",
             result=None,
             error=str(error)
-        )
+        ), 400
 
-    except Exception:
+    except Exception as error:
+
         app.logger.exception("Unexpected scanning error")
 
         return render_template(
             "result.html",
             result=None,
-            error="Something went wrong. Please try again."
+            error="Scan failed: " + str(error)
         ), 500
-
-
-@app.route("/history")
-def history():
-
-    records = get_history()
-
-    return render_template(
-        "history.html",
-        records=records
-    )
-
-
-@app.route("/dashboard")
-def dashboard():
-
-    print("TEMPLATE PATH:", app.jinja_loader.searchpath)
-
-    statistics = get_statistics()
-    records = get_history()
-
-    return render_template(
-        "dashboard.html",
-        stats=statistics,
-        records=records[:10]
-    )
-
-
-@app.route("/about")
-def about():
-    return render_template("index.html")
 
 
 @app.errorhandler(413)

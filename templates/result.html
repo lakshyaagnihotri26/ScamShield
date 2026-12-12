@@ -10,14 +10,348 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* PAGE BACKGROUND */
+
+        body {
+            background: #09080e;
+            color: #f5f1ff;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(10, 8, 17, 0.96);
+            border-bottom: 1px solid rgba(160, 110, 255, 0.2);
+            padding: 14px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            width: 210px;
+            height: 58px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        /* MAIN SECTION */
+
+        .result-section {
+            min-height: calc(100vh - 90px);
+            padding: 65px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background:
+                radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(112, 65, 190, 0.15),
+                    transparent 60%
+                ),
+                #09080e;
+        }
+
+        /* RESULT CARD */
+
+        .result-card {
+            width: 100%;
+            max-width: 680px;
+            padding: 38px;
+            border-radius: 22px;
+            background: #12101a;
+            border: 1px solid rgba(165, 120, 255, 0.24);
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .result-type {
+            color: #b78aff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .result-card h1 {
+            color: #ffffff;
+            font-size: 34px;
+            margin: 12px 0 22px;
+        }
+
+        /* RISK BADGES */
+
+        .risk-badge {
+            display: inline-block;
+            padding: 9px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .risk-badge.safe {
+            color: #70e0b2;
+            background: rgba(38, 155, 112, 0.13);
+            border: 1px solid #269b70;
+        }
+
+        .risk-badge.suspicious {
+            color: #f3c66e;
+            background: rgba(224, 165, 55, 0.12);
+            border: 1px solid #c89535;
+        }
+
+        .risk-badge.high-risk {
+            color: #ff8585;
+            background: rgba(220, 82, 82, 0.13);
+            border: 1px solid #dc5252;
+        }
+
+        /* RESULT MESSAGES */
+
+        .result-message {
+            padding: 22px;
+            border-radius: 14px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .result-message h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .result-message p {
+            font-size: 14px;
+        }
+
+        .safe-message {
+            background: rgba(38, 155, 112, 0.10);
+            border: 1px solid rgba(38, 155, 112, 0.5);
+            color: #72e0b3;
+        }
+
+        .scam-message {
+            background: rgba(220, 82, 82, 0.10);
+            border: 1px solid rgba(220, 82, 82, 0.5);
+            color: #ff8585;
+        }
+
+        .suspicious-message {
+            background: rgba(224, 165, 55, 0.10);
+            border: 1px solid rgba(224, 165, 55, 0.5);
+            color: #f2c66d;
+        }
+
+        /* PERCENTAGE SECTION */
+
+        .percentage-section {
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 16px;
+            background: #191522;
+            border: 1px solid rgba(165, 120, 255, 0.28);
+            text-align: left;
+        }
+
+        .percentage-section h3 {
+            color: #ffffff;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .percentage-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #bb94ff;
+            margin: 10px 0;
+        }
+
+        .safe-progress {
+            width: 100%;
+            height: 13px;
+            appearance: none;
+            -webkit-appearance: none;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #383044;
+            margin: 15px 0;
+        }
+
+        .safe-progress::-webkit-progress-bar {
+            background: #383044;
+            border-radius: 20px;
+        }
+
+        .safe-progress::-webkit-progress-value {
+            background: linear-gradient(90deg, #269b70, #72e0b3);
+            border-radius: 20px;
+        }
+
+        .safe-progress::-moz-progress-bar {
+            background: #269b70;
+            border-radius: 20px;
+        }
+
+        .percentage-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #c5bdd2;
+        }
+
+        /* RISK SCORE */
+
+        .score-box {
+            padding: 20px;
+            border-radius: 14px;
+            background: #191522;
+            border: 1px solid rgba(165, 120, 255, 0.2);
+            margin: 22px 0;
+        }
+
+        .score-box h3 {
+            font-size: 15px;
+            color: #c5bdd2;
+        }
+
+        .score-box p {
+            font-size: 30px;
+            font-weight: 800;
+            color: #bb94ff;
+            margin-top: 8px;
+        }
+
+        /* REASONS */
+
+        .reason-box {
+            text-align: left;
+            margin-top: 28px;
+            padding: 22px;
+            border-radius: 14px;
+            background: #191522;
+            border: 1px solid rgba(165, 120, 255, 0.2);
+        }
+
+        .reason-box h3 {
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .reason-box ul {
+            padding-left: 20px;
+        }
+
+        .reason-box li {
+            color: #c9c1d6;
+            margin: 12px 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            color: #92899e;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 25px 0;
+        }
+
+        /* BUTTON */
+
+        .primary-button {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7943c7, #a66af5);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            border: none;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(143, 83, 220, 0.3);
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .brand-logo {
+                width: 155px;
+                height: 48px;
+            }
+
+            .result-section {
+                padding: 35px 12px;
+            }
+
+            .result-card {
+                padding: 23px 17px;
+            }
+
+            .result-card h1 {
+                font-size: 27px;
+            }
+
+            .percentage-section {
+                padding: 18px;
+            }
+
+            .percentage-number {
+                font-size: 29px;
+            }
+
+            .percentage-details {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
+
     <nav class="navbar">
-        <div class="logo">🛡️ Scam<span>Shield</span></div>
-        <a href="/" class="nav-button">Back to Home</a>
+
+        <a href="/" aria-label="Scam Shield Home">
+            <img
+                src="{{ url_for('static', filename='images/scamshield-logo.png') }}"
+                alt="Scam Shield Logo"
+                class="brand-logo"
+            >
+        </a>
+
+        <a href="/" class="nav-button">
+            Back to Home
+        </a>
+
     </nav>
+
+    <!-- RESULT SECTION -->
 
     <section class="result-section">
 
@@ -33,57 +367,147 @@
 
             {% elif result %}
 
-                <div class="result-icon">🛡️</div>
+                {% set risk = result.risk_score | default(0) | float %}
+                {% set safe = result.safe_percentage | default(100 - risk) | float %}
+                {% set scam = result.scam_percentage | default(risk) | float %}
+
+                {% set prediction = result.prediction | default('') | lower %}
+                {% set level = result.risk_level | default('') | lower %}
+
+                {% set is_safe = prediction == 'safe' or (not prediction and level == 'safe') %}
+                {% set is_suspicious = prediction == 'suspicious' or (not prediction and level == 'suspicious') %}
+
+                <div class="result-icon">
+                    {% if is_safe %}
+                        🛡️
+                    {% elif is_suspicious %}
+                        ⚠️
+                    {% else %}
+                        🚨
+                    {% endif %}
+                </div>
 
                 <p class="result-type">
-                    {{ result.type }} Analysis
+                    {{ result.type | default('Message') }} Analysis
                 </p>
 
                 <h1>Scan Result</h1>
 
                 <div class="risk-badge
-                    {% if result.risk_level == 'Safe' %}
+                    {% if is_safe %}
                         safe
-                    {% elif result.risk_level == 'Suspicious' %}
+                    {% elif is_suspicious %}
                         suspicious
                     {% else %}
                         high-risk
                     {% endif %}">
 
-                    {{ result.risk_level }}
+                    {{ result.risk_level | default('Analyzed') }}
 
                 </div>
+
+                <!-- MAIN RESULT -->
+
+                {% if is_safe %}
+
+                    <div class="result-message safe-message">
+                        <h2>✓ This message looks safe!</h2>
+                        <p>
+                            No major suspicious patterns were detected.
+                            Still, stay alert and verify the sender.
+                        </p>
+                    </div>
+
+                {% elif is_suspicious %}
+
+                    <div class="result-message suspicious-message">
+                        <h2>⚠ This message looks suspicious!</h2>
+                        <p>
+                            Be careful. Verify the sender before
+                            clicking links or sharing information.
+                        </p>
+                    </div>
+
+                {% else %}
+
+                    <div class="result-message scam-message">
+                        <h2>🚨 This message looks like a scam!</h2>
+                        <p>
+                            Be aware of it. Do not click suspicious
+                            links or share OTP, passwords or bank details.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+                <!-- SAFETY ANALYSIS -->
+
+                <div class="percentage-section">
+
+                    <h3>Safety Analysis</h3>
+
+                    <div class="percentage-number">
+                        {{ safe | round | int }}% Safe
+                    </div>
+
+                    <progress
+                        class="safe-progress"
+                        max="100"
+                        value="{{ safe }}">
+                    </progress>
+
+                    <div class="percentage-details">
+
+                        <span>
+                            Safe: {{ safe | round | int }}%
+                        </span>
+
+                        <span>
+                            Scam likelihood: {{ scam | round | int }}%
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- RISK INDICATOR -->
 
                 <div class="score-box">
+
                     <h3>Risk Indicator</h3>
 
-                    <p>{{ result.risk_score }}%</p>
+                    <p>{{ scam | round | int }}%</p>
+
                 </div>
 
-                {% if result.prediction is defined %}
-                    <p>
-                        ML Prediction:
-                        <strong>{{ result.prediction }}</strong>
-                    </p>
-                {% endif %}
+                <!-- ANALYSIS DETAILS -->
 
                 <div class="reason-box">
 
                     <h3>Analysis Details</h3>
 
                     <ul>
-                        {% for reason in result.reasons %}
+
+                        {% for reason in result.reasons | default([]) %}
+
                             <li>{{ reason }}</li>
+
                         {% else %}
+
                             <li>No additional patterns reported.</li>
+
                         {% endfor %}
+
                     </ul>
 
                 </div>
 
+                <!-- DISCLAIMER -->
+
                 <p class="disclaimer">
-                    This result is an automated assessment,
-                    not a guarantee of safety. Always verify
+                    This percentage is an automated risk assessment,
+                    not a guarantee of safety or fraud. A safe-looking
+                    message may still be malicious. Always verify
                     suspicious messages and links independently.
                 </p>
 

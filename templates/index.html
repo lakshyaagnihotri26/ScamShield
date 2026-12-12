@@ -1,484 +1,527 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scam Shield helps identify suspicious messages and website links. Check before you click.">
 
-    <title>Scam Shield | AI Scam Detection</title>
+    <title>Scam Shield | Think Before You Click</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<!-- NAVIGATION -->
+<header class="site-header">
     <nav class="navbar">
 
-        <div class="logo">
-            🛡️ Scam<span>Shield</span>
-        </div>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="#scanner">Scanner</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#features">Features</a>
-            <a href="/history">History</a>
-            <a href="/dashboard">Dashboard</a>
-        </div>
-
-        <a href="#scanner" class="nav-button">
-            Check Now →
+        <a href="/" class="brand">
+            <img src="{{ url_for('static', filename='images/scamshield-logo.png') }}"
+                 alt="Scam Shield Logo"
+                 class="brand-logo">
         </a>
 
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="#scanner">Scanner</a>
+            <a href="#features">Features</a>
+            <a href="#report-fraud">Emergency Help</a>
+            <a href="#scanner" class="nav-cta">Try Scanner ↗</a>
+        </div>
+
     </nav>
+</header>
 
 
-    <!-- HERO SECTION -->
-    <section class="hero">
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-container">
 
         <div class="hero-content">
 
-            <div class="badge">
-                🛡️ AI POWERED SECURITY
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                DIGITAL SAFETY STARTS WITH AWARENESS
             </div>
 
             <h1>
-                Don't Trust Every
-                <span>Click.</span>
-                <br>
-                Stay Safe Online.
+                Think before you click.
+                <span>Stay ahead of online scams.</span>
             </h1>
 
-            <p>
-                Detect suspicious messages and potentially unsafe
-                website links with Scam Shield. Analyze before
-                you click, reply or share your information.
+            <p class="hero-description">
+                Not sure about a message or website link?
+                Check it with Scam Shield before you click,
+                reply or share your personal information.
             </p>
 
-            <div class="hero-buttons">
+            <div class="hero-actions">
 
-                <a href="#scanner" class="primary-button">
-                    Start Scanning →
+                <a href="#scanner" class="button-primary">
+                    Check a message or link <span>↗</span>
                 </a>
 
-                <a href="#how-it-works" class="secondary-button">
-                    How It Works
+                <a href="#report-fraud" class="button-secondary">
+                    Get fraud help
                 </a>
 
             </div>
 
             <div class="hero-points">
-                <span>✓ Message Analysis</span>
-                <span>✓ URL Checking</span>
-                <span>✓ Risk Assessment</span>
+                <span>✓ Message analysis</span>
+                <span>✓ URL inspection</span>
+                <span>✓ Risk assessment</span>
             </div>
 
         </div>
 
-
-        <!-- HERO VISUAL -->
-        <div class="hero-card">
-
-            <div class="hero-card-top">
-                <span class="live-dot"></span>
-                <span>SCAM SHIELD SECURITY</span>
-                <span class="hero-card-icon">🛡️</span>
-            </div>
-
-            <div class="hero-shield">
-                <div class="shield-glow">🛡️</div>
-            </div>
-
-            <h2>Your Digital Safety</h2>
-
-            <p>
-                Analyze suspicious messages and links
-                before trusting them.
-            </p>
-
-            <div class="hero-security-status">
-                <span class="status-indicator"></span>
-                Security System Ready
-            </div>
-
-            <div class="hero-mini-stats">
-
-                <div>
-                    <strong>01</strong>
-                    <span>Enter</span>
-                </div>
-
-                <div>
-                    <strong>02</strong>
-                    <span>Analyze</span>
-                </div>
-
-                <div>
-                    <strong>03</strong>
-                    <span>Review</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
+    </div>
+</section>
 
 
-    <!-- SCANNER SECTION -->
-    <section class="scanner-section" id="scanner">
+<!-- SCANNER SECTION -->
+<section class="scanner-section section-padding" id="scanner">
+    <div class="section-container">
 
         <div class="section-heading">
+            <span class="section-tag">THE SECURITY CHECK</span>
 
-            <span>YOUR FIRST LINE OF DEFENCE</span>
-
-            <h2>Scan Before You Trust</h2>
+            <h2>What would you like to check?</h2>
 
             <p>
-                Choose what you want to check.
-                Scam Shield will analyze it and show a risk assessment.
+                Choose a message or a website link.
+                Our system will examine it for suspicious indicators.
             </p>
-
         </div>
 
-
-        <div class="scanner-container">
+        <div class="scanner-grid">
 
             <!-- MESSAGE SCANNER -->
-            <div class="scanner-card">
+            <article class="scanner-card">
 
-                <div class="scanner-icon">💬</div>
+                <div class="scanner-card-top">
+                    <span class="scanner-icon">M</span>
+                    <span class="scanner-category">MESSAGE ANALYSIS</span>
+                </div>
 
-                <h3>Message Scanner</h3>
+                <h3>Check a message</h3>
 
                 <p>
-                    Check suspicious SMS, emails and messages
+                    Review SMS, emails and other text messages
                     for common scam patterns.
                 </p>
 
                 <form action="/scan" method="POST">
 
-                    <input type="hidden"
-                           name="input_type"
-                           value="message">
+                    <input type="hidden" name="input_type" value="message">
+
+                    <label for="messageInput">Your message</label>
 
                     <textarea
+                        id="messageInput"
                         name="content"
-                        placeholder="Paste your suspicious message here..."
                         maxlength="5000"
+                        placeholder="Paste the message you want to check..."
                         required></textarea>
 
-                    <button type="submit">
-                        Analyze Message →
+                    <button type="submit" class="scan-button">
+                        Analyze message <span>→</span>
                     </button>
 
                 </form>
 
-                <small>
-                    <span>🔒</span>
+                <div class="scanner-note">
                     Enter the message you want to analyze.
-                </small>
+                </div>
 
-            </div>
+            </article>
 
 
             <!-- URL SCANNER -->
-            <div class="scanner-card">
+            <article class="scanner-card">
 
-                <div class="scanner-icon">🔗</div>
+                <div class="scanner-card-top">
+                    <span class="scanner-icon">U</span>
+                    <span class="scanner-category">WEBSITE INSPECTION</span>
+                </div>
 
-                <h3>URL Scanner</h3>
+                <h3>Check a website link</h3>
 
                 <p>
-                    Check website links for unusual patterns
-                    and suspicious characteristics.
+                    Inspect a URL for unusual structures
+                    and potentially suspicious characteristics.
                 </p>
 
                 <form action="/scan" method="POST">
 
-                    <input type="hidden"
-                           name="input_type"
-                           value="url">
+                    <input type="hidden" name="input_type" value="url">
+
+                    <label for="urlInput">Website address</label>
 
                     <input
+                        id="urlInput"
                         type="url"
                         name="content"
                         placeholder="https://example.com"
                         required>
 
-                    <button type="submit">
-                        Analyze URL →
+                    <button type="submit" class="scan-button">
+                        Analyze website <span>→</span>
                     </button>
 
                 </form>
 
-                <small>
-                    <span>🔍</span>
-                    Check a website link before visiting it.
-                </small>
+                <div class="scanner-note">
+                    Check a link before opening it.
+                </div>
 
-            </div>
+            </article>
 
         </div>
 
-    </section>
+        <p class="scanner-disclaimer">
+            Scan results are preliminary risk assessments, not a guarantee
+            that a message or website is safe.
+        </p>
+
+    </div>
+</section>
 
 
-    <!-- HOW IT WORKS -->
-    <section class="how-section" id="how-it-works">
+<!-- FEATURES SECTION -->
+<section class="features-section section-padding" id="features">
+    <div class="section-container">
 
         <div class="section-heading">
+            <span class="section-tag">WHAT SCAM SHIELD OFFERS</span>
 
-            <span>SIMPLE AND EASY</span>
-
-            <h2>How Scam Shield Works</h2>
-
-            <p>
-                Three simple steps to help you identify
-                potentially suspicious content.
-            </p>
-
-        </div>
-
-
-        <div class="how-grid">
-
-            <div class="how-card">
-
-                <div class="how-number">01</div>
-
-                <div class="how-icon">📥</div>
-
-                <h3>Enter Your Input</h3>
-
-                <p>
-                    Paste a suspicious message or website
-                    link into the scanner.
-                </p>
-
-            </div>
-
-
-            <div class="how-card">
-
-                <div class="how-number">02</div>
-
-                <div class="how-icon">🤖</div>
-
-                <h3>Smart Analysis</h3>
-
-                <p>
-                    The system examines the input using
-                    its detection model and security rules.
-                </p>
-
-            </div>
-
-
-            <div class="how-card">
-
-                <div class="how-number">03</div>
-
-                <div class="how-icon">📊</div>
-
-                <h3>View Risk Result</h3>
-
-                <p>
-                    Review the risk classification and
-                    the reasons behind the result.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FEATURES SECTION -->
-    <section class="features-section" id="features">
-
-        <div class="section-heading">
-
-            <span>WHAT WE OFFER</span>
-
-            <h2>Smart Protection Features</h2>
+            <h2>Practical tools for digital awareness.</h2>
 
             <p>
-                Useful tools to help users recognize
-                common online scam indicators.
+                Useful features designed to help users
+                recognize common online scam indicators.
             </p>
-
         </div>
-
 
         <div class="features-grid">
 
-            <div class="feature-card">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <div class="feature-icon">M</div>
 
-                <div>🤖</div>
-
-                <h3>AI Message Detection</h3>
-
-                <p>
-                    Machine Learning based analysis
-                    of suspicious messages.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div>🔍</div>
-
-                <h3>Smart URL Analysis</h3>
+                <h3>Message detection</h3>
 
                 <p>
-                    Identify unusual characteristics
-                    in website links.
+                    Machine learning based text classification
+                    to identify suspicious message patterns.
                 </p>
+            </article>
 
-            </div>
 
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <div class="feature-icon">U</div>
 
-            <div class="feature-card">
-
-                <div>⚠️</div>
-
-                <h3>Risk Assessment</h3>
+                <h3>URL inspection</h3>
 
                 <p>
-                    Understand potential risks through
-                    clear security classifications.
+                    Examine website links for unusual
+                    structures and suspicious characteristics.
                 </p>
+            </article>
 
-            </div>
 
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <div class="feature-icon">!</div>
 
-            <div class="feature-card">
-
-                <div>📈</div>
-
-                <h3>Scan Dashboard</h3>
+                <h3>Risk classification</h3>
 
                 <p>
-                    View scan statistics and security
-                    activity through your dashboard.
+                    View clear risk categories and understand
+                    the reasons behind an assessment.
                 </p>
+            </article>
 
-            </div>
 
+            <article class="feature-card">
+                <span class="feature-number">04</span>
+                <div class="feature-icon">S</div>
 
-            <div class="feature-card">
-
-                <div>🗂️</div>
-
-                <h3>Scan History</h3>
+                <h3>Security awareness</h3>
 
                 <p>
-                    Review previously scanned messages
-                    and website links.
+                    Learn basic habits that can help
+                    protect personal information online.
                 </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div>🔐</div>
-
-                <h3>Security Awareness</h3>
-
-                <p>
-                    Learn basic practices to recognize
-                    and avoid common online scams.
-                </p>
-
-            </div>
+            </article>
 
         </div>
+    </div>
+</section>
 
-    </section>
 
+<!-- SECURITY AWARENESS -->
+<section class="awareness-section">
+    <div class="section-container awareness-content">
 
-    <!-- AWARENESS SECTION -->
-    <section class="awareness-home">
+        <div>
+            <span class="section-tag">A LITTLE CAUTION GOES A LONG WAY</span>
 
-        <div class="awareness-content">
-
-            <span>STAY CYBER AWARE</span>
-
-            <h2>Think Before You Click.</h2>
+            <h2>Pause. Verify. Then proceed.</h2>
 
             <p>
-                Never share your OTP, passwords or banking
-                information with unknown people. Be careful
-                with unexpected rewards and urgent payment requests.
+                Never share your OTP, passwords or banking details
+                with unknown people. Be careful with unexpected
+                prizes, urgent payment requests and unfamiliar links.
+            </p>
+        </div>
+
+        <a href="#scanner" class="button-primary">
+            Check something suspicious ↗
+        </a>
+
+    </div>
+</section>
+
+
+<!-- REPORT CYBER FRAUD -->
+<section class="report-section section-padding" id="report-fraud">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="section-tag">NEED HELP? TAKE ACTION.</span>
+
+            <h2>Fraud happened? Know where to report.</h2>
+
+            <p>
+                If you have experienced cyber fraud, contact
+                the official authorities as soon as possible.
+            </p>
+        </div>
+
+        <div class="report-grid">
+
+            <!-- HELPLINE -->
+            <article class="report-card emergency-card">
+
+                <span class="report-label">
+                    FINANCIAL CYBER FRAUD HELPLINE
+                </span>
+
+                <div class="report-number">1930</div>
+
+                <p>
+                    Call the national helpline immediately
+                    if you have lost money through online financial fraud.
+                </p>
+
+                <a href="tel:1930" class="report-button purple-button">
+                    Call 1930 ↗
+                </a>
+
+            </article>
+
+
+            <!-- OFFICIAL COMPLAINT -->
+            <article class="report-card">
+
+                <span class="report-label">
+                    OFFICIAL GOVERNMENT PORTAL
+                </span>
+
+                <h3>Report a cybercrime</h3>
+
+                <p>
+                    Submit complaints about online financial fraud,
+                    social media scams, phishing and other cybercrimes.
+                </p>
+
+                <a href="https://cybercrime.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="report-button outline-button">
+                    File a complaint ↗
+                </a>
+
+            </article>
+
+
+            <!-- REPORT SUSPECT -->
+            <article class="report-card">
+
+                <span class="report-label">
+                    REPORT SUSPICIOUS IDENTIFIERS
+                </span>
+
+                <h3>Report a suspect</h3>
+
+                <p>
+                    Report suspicious website URLs, phone numbers,
+                    WhatsApp numbers, email IDs and social media links.
+                </p>
+
+                <a href="https://cybercrime.gov.in/Webform/cyber_suspect.aspx"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="report-button outline-button">
+                    Report a suspect ↗
+                </a>
+
+            </article>
+
+        </div>
+
+
+        <div class="report-reminder">
+
+            <strong>What should you do after financial fraud?</strong>
+
+            <p>
+                Stop interacting with the suspected fraudster.
+                Call 1930 immediately, contact your bank or payment
+                provider, and preserve transaction receipts,
+                messages and screenshots as evidence.
             </p>
 
-            <a href="#scanner" class="primary-button">
-                Check Something Now →
-            </a>
-
         </div>
 
-        <div class="awareness-visual">
-            <div class="awareness-shield">🔐</div>
-            <div class="awareness-label">
-                Your Safety Matters
-            </div>
-        </div>
 
-    </section>
+        <p class="report-note">
+            Scam Shield does not register, investigate or process
+            official cybercrime complaints. These links take you
+            to government reporting services.
+        </p>
+
+    </div>
+</section>
 
 
-    <!-- ABOUT SECTION -->
-    <section class="about-section" id="about">
+<!-- DISCLAIMER -->
+<section class="disclaimer-section">
+    <div class="section-container disclaimer-box">
 
-        <span>ABOUT OUR PROJECT</span>
-
-        <h2>About Scam Shield</h2>
+        <strong>Important information</strong>
 
         <p>
-            Scam Shield is an AI-based scam message and link
-            detection system designed to help users identify
-            potential online scams and improve their
-            cybersecurity awareness.
+            Scam Shield provides an initial risk assessment based
+            on its available dataset and detection rules. It may
+            produce incorrect results. A Safe result does not
+            guarantee that content is harmless, and a Suspicious
+            result does not prove fraud. Always verify important
+            requests through official channels.
         </p>
 
-        <p class="about-disclaimer">
-            Scam Shield provides an initial risk assessment.
-            It cannot guarantee that every message or website
-            is safe or fraudulent.
-        </p>
+    </div>
+</section>
 
-    </section>
+</main>
 
 
-    <!-- FOOTER -->
-    <footer>
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="section-container">
 
-        <h3>🛡️ Scam Shield</h3>
+        <div class="footer-main">
 
-        <p>Your Digital Safety Partner.</p>
+            <div class="footer-brand">
 
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="#scanner">Scanner</a>
-            <a href="/history">History</a>
-            <a href="/dashboard">Dashboard</a>
+                <a href="/" class="brand">
+                    <img src="{{ url_for('static', filename='images/scamshield-logo.png') }}"
+                         alt="Scam Shield Logo"
+                         class="brand-logo">
+                </a>
+
+                <p>
+                    Helping people think twice,
+                    check carefully and stay cyber aware.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+
+                <a href="/">Home</a>
+                <a href="#scanner">Scanner</a>
+                <a href="#features">Features</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Quick access</h4>
+
+                <a href="#report-fraud">Emergency fraud help</a>
+                <a href="#scanner">Check a message or link</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Cyber Help</h4>
+
+                <a href="tel:1930">Helpline 1930</a>
+
+                <a href="https://cybercrime.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Official complaint portal
+                </a>
+
+                <a href="#report-fraud">Reporting information</a>
+            </div>
+
         </div>
 
-        <p class="copyright">
-            © 2026 Scam Shield | Minor Project
-        </p>
 
-    </footer>
+        <div class="footer-bottom">
+            <span>© 2026 Scam Shield.</span>
+            <span>Built for a safer digital experience.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- MOBILE NAVIGATION SCRIPT -->
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("show");
+
+        menuToggle.classList.toggle("open", isOpen);
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("show");
+            menuToggle.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+</script>
 
 </body>
 </html>

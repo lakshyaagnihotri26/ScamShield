@@ -1,0 +1,21 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Temporary files
+*.log
+.DS_Store
+
+# ZIP backups
+*.zip
+
+# Test cache
+.pytest_cache/
